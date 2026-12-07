@@ -20,12 +20,17 @@ an S3 bucket. The attack surface is limited to:
 
 ---
 
-## CVE Status (Last Reviewed 2026-11-15)
+## CVE Status (Last Reviewed 2026-12-07)
 
 Advisory scans are run with Trivy (gating), Grype, and Docker Scout. The
 tables below reflect the current validated scan posture for the digest pinned
-in this repository: `aws-backup-base` 1.2.3,
-`sha256:dc4c176e47b9d1b818c149466bcb61ed2e5ea643a0d947d6b8fc8519b2b14852`.
+in this repository: `aws-backup-base` 1.2.4,
+`sha256:eb11148530e42f5e0506a1ea7a136dc1fc486f6774288bab37a341ddf1789620`.
+`aws-backup-base` 1.2.4 only regenerates its build/CI tooling (no AL2023,
+supercronic, or package change), so the findings below are unchanged from
+1.2.3. This review added the missing `.scoutignore` file so `build`'s Stage
+4c gate recognizes them as already reviewed, instead of failing on every
+HIGH/CRITICAL finding documented here.
 
 ### Trivy (Gating Scan)
 

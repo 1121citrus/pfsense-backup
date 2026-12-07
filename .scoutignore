@@ -1,0 +1,46 @@
+# .scoutignore — Docker Scout CVEs reviewed and accepted as currently
+# unfixed/unfixable. Applied to Scout's own report by `build` Stage 4c
+# (Scout has no native ignorefile, unlike Trivy's --ignorefile or Grype's
+# --config). One CVE/GHSA id per line; '#' starts a comment.
+#
+# Every entry here is documented in SECURITY.md's "Open Vulnerabilities"
+# table. These are genuine, currently present findings, not false
+# positives in the VEX sense (a verified false positive belongs in
+# `.scout.vex.json` as a `not_affected` statement) — Scout's package
+# metadata lags the AL2023 RPM changelog or AWS's own vulnerability
+# rating, and these are documented there as such.
+#
+# Added 2026-12-07, verified against the aws-backup-base 1.2.4 pin.
+
+# urllib3 1.25.10: Scout reports these as fixed in a later urllib3
+# release, but `rpm -q --changelog python3-urllib3` shows AL2023 already
+# backported the fix into 1.25.10 without bumping the version string.
+CVE-2023-45803
+CVE-2025-50181
+CVE-2025-66418
+CVE-2025-66471
+CVE-2026-21441
+CVE-2026-44431
+CVE-2026-97689
+
+# urllib3 1.25.10: AL2023 rates CVE-2021-33503 "Not Affected". Also
+# suppressed in .grype.yaml.
+CVE-2021-33503
+
+# urllib3 1.25.10: residual risk accepted. The RPM changelog lists no
+# fix and AL2023 has no newer build. The AWS CLI only talks HTTPS to AWS
+# endpoints, limiting exposure to the cookie/proxy-header leaks these
+# describe.
+CVE-2023-43804
+CVE-2024-37891
+
+# idna 2.10: Scout reports these as fixed in a later idna release, but
+# `rpm -q --changelog python3-idna` shows AL2023 already backported the
+# fix without bumping the version string.
+CVE-2024-3651
+CVE-2026-45409
+
+# lvm2 / device-mapper-libs: Scout compares the device-mapper-libs
+# version against the lvm2 source package version; the installed RPM is
+# built from the fixed lvm2 source Scout names.
+CVE-2026-19617
