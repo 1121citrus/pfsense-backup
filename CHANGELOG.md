@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-07
+
+### Security
+
+- Move the `aws-backup-base` pin from 1.2.3 to 1.2.4. 1.2.4 only
+  regenerates `aws-backup-base`'s own build/CI tooling; no AL2023,
+  supercronic, or package change, so this repo's scan findings are
+  unaffected.
+- Add the missing `.scoutignore` file, listing the urllib3/idna/lvm2
+  findings already documented in `SECURITY.md`'s "Open Vulnerabilities"
+  table. Without it, `build`'s Stage 4c gate treated every reviewed
+  HIGH/CRITICAL Scout finding as unreviewed and failed the build.
+
+### Fixed
+
+- `test/run-all`: stop running `bats --recursive test`, which also ran
+  stray `.bats` files under the gitignored `test/.attic/` scratch
+  directory, making the result depend on untracked files instead of the
+  commit. Now lists `.bats` files explicitly, pruning hidden
+  directories.
+- `test/run-all`: retry the bats container's package install (3
+  attempts, 5 seconds apart) instead of failing the whole run silently
+  on one transient mirror error.
+- `test/staging`: regenerated from the current generator template,
+  restoring fixes that had only existed as hand edits to the previously
+  frozen file — the `SYNOPSIS`/`--help` block, resolving the Trivy
+  ignorefile from the repo root, applying `.grype.yaml` to the Grype
+  advisory, filtering Dive's inefficient-file rows below
+  `DIVE_MIN_WASTED_BYTES`, bounding the Docker Scout advisory with
+  `SCOUT_TIMEOUT_SECONDS`, and shellcheck-clean positional parsing — plus
+  a bounded-timeout SSH reachability probe so a configured but
+  unreachable host skips the live tests instead of hanging or failing
+  them.
+
+### Changed
+
+- `build`, `.github/workflows/ci.yml`, and the managed
+  `include/logging`/`include/logging.md` regenerated from the current
+  generator: the unpinned-clone `graudit` security advisory stage is
+  removed; a failing gating scan (Trivy, Scout) defers its exit so the
+  remaining scans/advisories still run while the build still fails and
+  refuses to push; Stage 3d passes `IMAGE` to `test/staging` so it tests
+  the image just built; Docker Scout gating is restricted to
+  critical/high findings and honors the new reviewed-finding allowlist.
+
 ## [1.0.14] - 2026-11-16
 
 ### Security
@@ -323,7 +368,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 
-[Unreleased]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.14...HEAD
+[Unreleased]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.15...HEAD
+[1.0.15]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.11...v1.0.12
