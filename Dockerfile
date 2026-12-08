@@ -37,7 +37,11 @@ ENV UID=${UID}
 ARG GID=10001
 ENV GID=${GID}
 
+# USERNAME is the account's login name, not a credential; hadolint
+# DL3064 flags the variable name as potentially sensitive.
+# hadolint ignore=DL3064
 ARG USERNAME=pfsense-backup
+# hadolint ignore=DL3064
 ENV USERNAME=${USERNAME}
 
 # OCI image annotations (https://github.com/opencontainers/image-spec/blob/main/annotations.md)
@@ -117,7 +121,9 @@ RUN groupadd --gid "${GID}" "${USERNAME}" \
     && chown -R "${USERNAME}" "/${USERNAME}" \
     && chown "${USERNAME}" /var/log/pfsense-backup /var/log/pfsense-backup/pfsense-backup.log
 
-USER "${USERNAME}"
+# Numeric uid (the ARG UID default) so a runtime can verify the user is
+# not root without reading /etc/passwd (hadolint DL3066).
+USER 10001
 
 HEALTHCHECK --interval=60s --timeout=5s --retries=3 CMD ["/usr/local/bin/healthcheck"]
 
