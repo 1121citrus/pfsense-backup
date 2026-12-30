@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.16] - 2026-12-29
+
 ### Security
 
 - Move the `aws-backup-base` pin from 1.2.4 to 1.2.5, which builds
@@ -18,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.scoutignore`, `.grype.yaml` and `SECURITY.md`, accepted by the owner
   on 2026-12-29. AL2023 has no fixed build, `awscli-2` requires docutils
   below 0.20, and the AWS CLI uses docutils only to render `aws help`.
+
+### Changed
+
+- `build` and `test/staging` regenerated with hadolint v2.15.0, Trivy
+  0.71.2 and bats-kcov 1.0.6; Stage 4b regenerated so Grype gates the
+  build.
+- `Dockerfile`: a numeric `USER` and a reasoned DL3064 ignore, for
+  hadolint v2.15.0.
 
 ## [1.0.15] - 2026-12-07
 
@@ -380,7 +390,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 
-[Unreleased]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.15...HEAD
+[Unreleased]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.16...HEAD
+[1.0.16]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.15...v1.0.16
 [1.0.15]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/1121citrus/pfsense-backup/compare/v1.0.12...v1.0.13
