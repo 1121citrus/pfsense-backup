@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Move the `aws-backup-base` pin from 1.2.4 to 1.2.5, which builds
+  supercronic with Go 1.27.5. This fixes CVE-2026-97044, CVE-2026-97047,
+  CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 in
+  the Go standard library. The v1.0.15 tag's scan failed on them, so
+  v1.0.15 was never published.
+- Record `docutils` 0.16 CVE-2026-144963 (GHSA-c3cf-rq9c-2hg9) in
+  `.scoutignore`, `.grype.yaml` and `SECURITY.md`, accepted by the owner
+  on 2026-12-29. AL2023 has no fixed build, `awscli-2` requires docutils
+  below 0.20, and the AWS CLI uses docutils only to render `aws help`.
+
 ## [1.0.15] - 2026-12-07
 
 ### Security

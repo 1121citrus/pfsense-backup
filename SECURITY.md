@@ -20,17 +20,17 @@ an S3 bucket. The attack surface is limited to:
 
 ---
 
-## CVE Status (Last Reviewed 2026-12-07)
+## CVE Status (Last Reviewed 2026-12-29)
 
 Advisory scans are run with Trivy (gating), Grype, and Docker Scout. The
 tables below reflect the current validated scan posture for the digest pinned
-in this repository: `aws-backup-base` 1.2.4,
-`sha256:eb11148530e42f5e0506a1ea7a136dc1fc486f6774288bab37a341ddf1789620`.
-`aws-backup-base` 1.2.4 only regenerates its build/CI tooling (no AL2023,
-supercronic, or package change), so the findings below are unchanged from
-1.2.3. This review added the missing `.scoutignore` file so `build`'s Stage
-4c gate recognizes them as already reviewed, instead of failing on every
-HIGH/CRITICAL finding documented here.
+in this repository: `aws-backup-base` 1.2.5,
+`sha256:0f51d6804ea9338b1f5ebcef8d2cd9ccc9c225fc5059cb2bd5079d9eaeedac92`.
+`aws-backup-base` 1.2.5 rebuilds supercronic with Go 1.27.5, which fixes
+CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049,
+CVE-2026-97050 and CVE-2026-97053 in the Go standard library; the 1.2.4
+pin failed the v1.0.15 tag scan on them. The 2026-12-29 review also added
+`docutils` CVE-2026-144963, accepted by the owner (see below).
 
 ### Trivy (Gating Scan)
 
@@ -40,8 +40,10 @@ HIGH/CRITICAL finding documented here.
 
 ### Open Vulnerabilities
 
-Grype reports one finding, which `.grype.yaml` suppresses: `urllib3`
-GHSA-q2q7-5pp4-w6pg (CVE-2021-33503), which AL2023 rates "Not Affected".
+Grype reports two gating findings, which `.grype.yaml` suppresses:
+`urllib3` GHSA-q2q7-5pp4-w6pg (CVE-2021-33503), which AL2023 rates "Not
+Affected", and `docutils` GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963; accepted
+by the owner 2026-12-29), described in the table below.
 
 `python3-urllib3` and `python3-idna` are runtime dependencies of
 `awscli-2`. The installed builds (`python3-urllib3-1.25.10-5.amzn2023.0.9`,
@@ -59,6 +61,7 @@ fixed in this repository:
 | CVE-2021-33503 (HIGH) | `urllib3` 1.25.10 | AL2023 rates the package "Not Affected". Suppressed in `.grype.yaml` |
 | CVE-2023-43804 (HIGH), CVE-2024-37891 (MEDIUM) | `urllib3` 1.25.10 | Residual risk accepted. The RPM changelog does not list a fix, and AL2023 has no newer build. The AWS CLI only connects to AWS endpoints over HTTPS, which limits exposure to the cookie and proxy-header leaks these describe |
 | CVE-2024-3651, CVE-2026-45409 | `idna` 2.10 | False positives. Each is listed as fixed in `rpm -q --changelog python3-idna` |
+| CVE-2026-144963 (HIGH), GHSA-v94f-35v7-v735 (MEDIUM) | `docutils` 0.16 | Residual risk accepted by the owner on 2026-12-29. `python3-docutils-0.16-4.amzn2023.0.2` is the only AL2023 build, and its changelog lists no fix. `awscli-2` requires docutils >= 0.10 and < 0.20, so the upstream fix (0.23.1) cannot be installed. The AWS CLI uses docutils only to render `aws help` from its own bundled documentation; this image runs `aws s3` commands and never renders help. Suppressed in `.scoutignore` and `.grype.yaml` |
 | CVE-2026-19617 (MEDIUM) | `lvm2` / `device-mapper-libs` | False positive. Scout compares the `device-mapper-libs` version (`1.02.185-1.amzn2023.0.6`) against the `lvm2` source package version. The installed RPM is built from `lvm2-2.03.16-1.amzn2023.0.6.src.rpm`, which is the fixed version Scout names |
 
 If a new finding has no fixed AL2023 build (confirm with

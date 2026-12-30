@@ -23,3 +23,16 @@ ignore:
     package:
       name: urllib3
       type: python
+
+  # 2026-12-29 (accepted by the owner): python3-docutils
+  # 0.16-4.amzn2023.0.2 is the only AL2023 build (`dnf --releasever=latest
+  # list --showduplicates python3-docutils`) and its changelog lists no
+  # fix. awscli-2 requires docutils >= 0.10 and < 0.20, so the upstream
+  # fix (0.23.1) cannot be installed. The AWS CLI imports docutils only
+  # to render `aws help` (awscli/help.py, bcdoc, autoprompt/doc.py,
+  # topictags.py) from its own bundled documentation; this image runs
+  # `aws s3` commands and never renders help. CVE-2026-144963.
+  - vulnerability: GHSA-c3cf-rq9c-2hg9
+    package:
+      name: docutils
+      type: python

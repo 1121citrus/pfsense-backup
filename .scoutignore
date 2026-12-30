@@ -11,6 +11,8 @@
 # rating, and these are documented there as such.
 #
 # Added 2026-12-07, verified against the aws-backup-base 1.2.4 pin.
+# Reviewed 2026-12-29 against the aws-backup-base 1.2.5 pin, which only
+# rebuilds supercronic with Go 1.27.5; the docutils entry is new.
 
 # urllib3 1.25.10: Scout reports these as fixed in a later urllib3
 # release, but `rpm -q --changelog python3-urllib3` shows AL2023 already
@@ -44,3 +46,11 @@ CVE-2026-45409
 # version against the lvm2 source package version; the installed RPM is
 # built from the fixed lvm2 source Scout names.
 CVE-2026-19617
+
+# docutils 0.16 (accepted by the owner 2026-12-29): AL2023 has no
+# newer python3-docutils build and its changelog lists no fix. awscli-2
+# requires docutils < 0.20, so the upstream fix (0.23.1) cannot be
+# installed. The AWS CLI uses docutils only to render `aws help`, which
+# this image never runs. Also suppressed in .grype.yaml
+# (GHSA-c3cf-rq9c-2hg9).
+CVE-2026-144963

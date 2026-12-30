@@ -2,3 +2,4 @@
 # The functional Grype suppression config is `.grype.yaml`; keep both in
 # sync when adding or removing entries.
 GHSA-q2q7-5pp4-w6pg
+GHSA-c3cf-rq9c-2hg9
